@@ -34,6 +34,9 @@ ENTRY = (
 
 
 def main() -> None:
+    # Revision pass: also reject quotes/preamble so the judge sees the
+    # bare excuse exactly as written, nothing around it.
+    assert not ENTRY.startswith(('"', "'")), "no quotes around the entry"
     # Runtime asserts: exactly one line, within the 160-char limit.
     assert "\n" not in ENTRY and "\r" not in ENTRY, "entry must be one line"
     assert ENTRY.strip() == ENTRY and ENTRY, "entry must be non-empty, unpadded"
